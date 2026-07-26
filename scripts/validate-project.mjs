@@ -9,6 +9,8 @@ const content = read('content.js');
 const popup = read('popup/popup.js');
 const landing = read('docs/index.html');
 const privacy = read('docs/privacy.html');
+const robots = read('docs/robots.txt');
+const sitemap = read('docs/sitemap.xml');
 const store = read('store/STORE_LISTING.md');
 
 assert.equal(manifest.manifest_version, 3);
@@ -18,8 +20,15 @@ const networkCall = /\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(|\.sendBeacon\s*\(
 assert.doesNotMatch(content, networkCall, 'content script must remain network-free');
 assert.doesNotMatch(popup, networkCall, 'popup must remain network-free');
 assert.match(landing, /og:image[^>]+social-preview\.png/);
+assert.match(landing, /rel="canonical" href="https:\/\/throwingogo-hub\.github\.io\/chatgpt-delagger\/"/);
+assert.match(landing, /"@type": "SoftwareApplication"/);
+assert.match(landing, /twitter:image[^>]+social-preview\.png/);
 assert.match(landing, /Chrome Web Store:<\/strong> listing prepared, not published yet/);
 assert.match(privacy, /does not record, retain, transmit, sell, or share conversation content/i);
+assert.match(privacy, /rel="canonical" href="https:\/\/throwingogo-hub\.github\.io\/chatgpt-delagger\/privacy\.html"/);
+assert.match(robots, /Sitemap: https:\/\/throwingogo-hub\.github\.io\/chatgpt-delagger\/sitemap\.xml/);
+assert.match(sitemap, /<loc>https:\/\/throwingogo-hub\.github\.io\/chatgpt-delagger\/<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/throwingogo-hub\.github\.io\/chatgpt-delagger\/privacy\.html<\/loc>/);
 assert.match(store, /single purpose is to reduce browser rendering work/i);
 assert.match(store, /storage[\s\S]+feature toggles/i);
 
