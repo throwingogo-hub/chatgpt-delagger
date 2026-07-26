@@ -62,7 +62,7 @@ assert.ok(mock.indexOf('i % 28 === 0') < mock.indexOf('i % 14 === 0'), 'Chinese 
 assert.deepEqual(manifest.permissions, ['storage'], 'extension should retain storage-only permission');
 assert.match(popupHtml, /id="trimKeep" min="0" max="100" step="1"/, 'slider must cover 0 through 100');
 assert.match(popupHtml, /type="number" id="trimKeepVal" min="0" max="100"/, 'editable keep-count box is missing');
-assert.equal(manifest.version, '1.6.0');
+assert.equal(manifest.version, '1.6.1');
 
 // Hot-path guards. The observer callback runs on every mutation batch, including
 // every streamed token, so nothing in it may scan the document for state the

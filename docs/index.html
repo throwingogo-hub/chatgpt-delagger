@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GPT Delagger is a privacy-first Chrome extension that hides old ChatGPT turns and heavy tool embeds to reduce browser rendering work in long conversations.">
+  <meta name="theme-color" content="#0d0f12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPT Delagger — long ChatGPT threads, less rendering work">
+  <meta property="og:description" content="Reversible chat trimming, tool-embed blocking, and lightweight rendering. Local-only, zero telemetry, storage permission only.">
+  <meta property="og:url" content="https://throwingogo-hub.github.io/chatgpt-delagger/">
+  <meta property="og:image" content="https://throwingogo-hub.github.io/chatgpt-delagger/images/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>GPT Delagger — long ChatGPT threads, less rendering work</title>
+  <link rel="icon" href="images/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="GPT Delagger home">
+      <img src="images/icon128.png" alt="" width="38" height="38">
+      <span>gpt delagger<span class="signal">.</span></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#results">Results</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/throwingogo-hub/chatgpt-delagger">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Chrome extension · Manifest V3</p>
+        <h1>Keep the conversation.<br><em>Drop the rendering drag.</em></h1>
+        <p class="lede">GPT Delagger hides older ChatGPT turns and heavy tool UI from layout and paint—without deleting messages or taking React-owned nodes out of the page.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/throwingogo-hub/chatgpt-delagger/releases/latest">Download latest release</a>
+          <a class="button secondary" href="#install">Manual install guide</a>
+        </div>
+        <p class="store-status"><span aria-hidden="true"></span><strong>Chrome Web Store:</strong> listing prepared, not published yet</p>
+      </div>
+
+      <div class="instrument" aria-label="GPT Delagger control panel preview">
+        <div class="instrument-label">live control panel</div>
+        <img src="images/popup-control-panel.png" alt="GPT Delagger popup showing rendering, trimming, tool-embed, and Zap controls" width="336" height="620">
+        <div class="readout"><span>scope</span><strong>chatgpt.com only</strong></div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Project qualities">
+      <div><span>01</span><strong>reversible</strong><small>Drop an attribute to restore hidden UI</small></div>
+      <div><span>02</span><strong>local-only</strong><small>No analytics or network requests</small></div>
+      <div><span>03</span><strong>minimal access</strong><small>Chrome storage permission only</small></div>
+      <div><span>04</span><strong>zero dependencies</strong><small>No remote code or runtime packages</small></div>
+    </section>
+
+    <section class="section results" id="results">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> Measured, not marketed</p>
+        <h2>Less page to paint.<br>Nothing deleted.</h2>
+        <p>The included offline fixture has 141 turns. With default settings, GPT Delagger hides 111 older turns plus tool UI, so 693 of 835 thread elements leave layout and paint while staying in the DOM.</p>
+      </div>
+      <div class="meter-card">
+        <div class="meter-top">
+          <span>fixture elements rendered</span>
+          <span>v1.6.1</span>
+        </div>
+        <div class="number"><strong>142</strong><span>/ 835</span></div>
+        <div class="meter" aria-label="142 of 835 fixture elements rendered"><span></span></div>
+        <div class="legend"><span><i class="visible"></i>142 rendered</span><span><i></i>693 hidden</span></div>
+        <p>This is a controlled rendering-work measurement, not an FPS, latency, memory, or performance guarantee. React still owns and reconciles every node.</p>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <article>
+        <p>TRIM / 01</p>
+        <h3>Old turns wait behind “show more.”</h3>
+        <p>Choose how many recent turns stay visible, then reveal older batches or the entire thread at any time.</p>
+      </article>
+      <article>
+        <p>BLOCK / 02</p>
+        <h3>Heavy tool UI stays out of paint.</h3>
+        <p>Hide known MCP apps, connector cards, run-status UI, failure fallbacks, and image-generation loading frames.</p>
+      </article>
+      <article>
+        <p>ZAP / 03</p>
+        <h3>Target the UI the detector misses.</h3>
+        <p>Point at a stubborn element, widen or narrow the selection, and save a conservative custom hide rule.</p>
+      </article>
+      <article>
+        <p>LIGHT / 04</p>
+        <h3>Skip off-screen rendering work.</h3>
+        <p>Use content visibility, remove transitions, and optionally disable backdrop blur on weaker GPUs.</p>
+      </article>
+    </section>
+
+    <section class="section privacy" id="privacy">
+      <div class="privacy-copy">
+        <p class="eyebrow"><span></span> Privacy boundary</p>
+        <h2>Your conversation stays in your browser.</h2>
+        <p>The extension inspects ChatGPT’s page structure locally to decide which interface elements to hide. It does not record, retain, transmit, sell, or share conversation content.</p>
+        <a href="privacy.html">Read the full privacy policy →</a>
+      </div>
+      <div class="permission-card">
+        <div class="permission-head"><span>manifest.json</span><span>access review</span></div>
+        <code><span>"permissions"</span>: [<strong>"storage"</strong>]</code>
+        <p>Used only to sync toggles, the trim count, and user-authored custom hide selectors through Chrome.</p>
+        <hr>
+        <code><span>"matches"</span>: [<strong>"chatgpt.com/*"</strong>]</code>
+        <p>The content script runs on ChatGPT only. The legacy chat.openai.com hostname is retained for compatibility.</p>
+      </div>
+    </section>
+
+    <section class="section install" id="install">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> Manual fallback</p>
+        <h2>Install from a versioned GitHub release.</h2>
+        <p>The Chrome Web Store route is not live yet. Today’s install uses Developer mode and is best suited to people comfortable loading unpacked extensions.</p>
+      </div>
+      <ol class="steps">
+        <li><span>01</span><div><strong>Download</strong><p>Get the latest release ZIP and its SHA-256 file.</p></div></li>
+        <li><span>02</span><div><strong>Extract</strong><p>Unzip it into a permanent folder; Chrome loads that folder directly.</p></div></li>
+        <li><span>03</span><div><strong>Open extensions</strong><p>Visit <code>chrome://extensions</code> or <code>edge://extensions</code>.</p></div></li>
+        <li><span>04</span><div><strong>Load unpacked</strong><p>Enable Developer mode, choose Load unpacked, and select the extracted folder.</p></div></li>
+      </ol>
+      <div class="actions bottom-actions">
+        <a class="button primary" href="https://github.com/throwingogo-hub/chatgpt-delagger/releases/latest">Open releases</a>
+        <a class="button secondary" href="https://github.com/throwingogo-hub/chatgpt-delagger">Star on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>GPT Delagger is independent and unofficial. It is not affiliated with or endorsed by OpenAI.</p>
+    <div><a href="privacy.html">Privacy</a><a href="https://github.com/throwingogo-hub/chatgpt-delagger/issues">Support</a><a href="https://github.com/throwingogo-hub/chatgpt-delagger/blob/main/LICENSE">MIT License</a></div>
+  </footer>
+</body>
+</html>

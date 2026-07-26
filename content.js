@@ -11,7 +11,7 @@
   'use strict';
 
   const IS_EXT = typeof chrome !== 'undefined' && !!(chrome.storage && chrome.storage.sync);
-  const EXT_VERSION = '1.6.0';
+  const EXT_VERSION = '1.6.1';
 
   const DEFAULTS = {
     enabled: true,
@@ -200,7 +200,7 @@
   // ---------------------------------------------------------- keep-newest embed
   // With "keep newest tool embed" on, the most recent blocked embed group is
   // restored and flagged with data-gptdelag-keep; every older embed stays
-  // detached. When a newer embed appears, the flag moves to it in the same
+  // hidden. When a newer embed appears, the flag moves to it in the same
   // synchronous pass, so old and new swap before the next paint.
   // The flagged elements are tracked here as well as in the attribute. The
   // observer pass below runs on every mutation batch, including every streamed
