@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify tag matches manifest version
+        shell: bash
+        run: |
+          manifest_version="$(node -p "require('./manifest.json').version")"
+          test "${GITHUB_REF_NAME}" = "v${manifest_version}" || {
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest v${manifest_version}" >&2
+            exit 1
+          }
+      - name: Run release gates
+        run: |
+          node test/logic-smoke.mjs
+          node scripts/validate-project.mjs
+          bash scripts/package.sh
+          node scripts/validate-package.mjs
+      - name: Publish GitHub release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./manifest.json').version")"
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/gpt-delagger-v${version}.zip" \
+            "dist/gpt-delagger-v${version}.zip.sha256" \
+            --verify-tag \
+            --generate-notes \
+            --title "GPT Delagger ${GITHUB_REF_NAME}"

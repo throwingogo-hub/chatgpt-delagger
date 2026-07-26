@@ -2,6 +2,21 @@
 
 All notable changes to GPT Delagger are documented here.
 
+## [1.6.1] - 2026-07-26
+
+### Added
+
+- A public product and privacy site suitable for GitHub Pages.
+- A complete Chrome Web Store listing kit with current screenshots and promotional tiles.
+- Automated CI and deterministic, checksum-backed release packaging.
+
+### Changed
+
+- The manifest now links to the public product site and uses a more precise description.
+- Installation guidance treats Developer mode as a fallback while the store submission is pending.
+
+[1.6.1]: https://github.com/throwingogo-hub/chatgpt-delagger/releases/tag/v1.6.1
+
 ## [1.6.0] - 2026-07-17
 
 ### Fixed

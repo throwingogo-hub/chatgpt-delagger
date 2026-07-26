@@ -12,7 +12,8 @@
     <img src="https://img.shields.io/badge/dependencies-0-2ea44f" alt="Zero dependencies">
   </p>
   <p>
-    <a href="#install-in-60-seconds">Install</a> ·
+    <a href="https://throwingogo-hub.github.io/chatgpt-delagger/">Website</a> ·
+    <a href="#install-from-github-manual">Install</a> ·
     <a href="#what-it-does">Features</a> ·
     <a href="#privacy-by-design">Privacy</a> ·
     <a href="#development">Contribute</a>
@@ -20,6 +21,10 @@
 </div>
 
 ![GPT Delagger — long ChatGPT threads without the drag, with the extension control panel](docs/images/hero.png)
+
+<p align="center">
+  <a href="https://throwingogo-hub.github.io/chatgpt-delagger/"><strong>See how it works →</strong></a>
+</p>
 
 > [!IMPORTANT]
 > GPT Delagger is an independent, unofficial project. It is not affiliated with or endorsed by OpenAI.
@@ -57,11 +62,14 @@ That is 111 old turns plus the tool embeds hidden — about **83% fewer elements
 > [!NOTE]
 > Measured with `test/mock.html` on v1.6.0, counting elements inside a hidden subtree. This fixture demonstrates how much the browser stops rendering; it is not an FPS or latency claim, and hidden elements still occupy memory.
 
-## Install in 60 seconds
+## Install from GitHub (manual)
+
+> [!NOTE]
+> A Chrome Web Store listing is being prepared but is not published yet. Until it is live, installation requires Chrome or Edge's Developer mode. This manual route is intended for people who are comfortable loading an unpacked extension.
 
 ### From a GitHub release
 
-1. Download the latest `gpt-delagger-v*.zip` from [Releases](https://github.com/throwingogo-hub/chatgpt-delagger/releases/latest).
+1. Download the latest `gpt-delagger-v*.zip` from [Releases](https://github.com/throwingogo-hub/chatgpt-delagger/releases/latest). You can compare it with the accompanying `.sha256` file.
 2. Extract the ZIP to a permanent folder.
 3. Open `chrome://extensions` (or `edge://extensions`).
 4. Enable **Developer mode**.
@@ -139,9 +147,11 @@ test/logic-smoke.mjs Zero-dependency regression checks
 
 Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), especially if you can provide a minimal DOM fixture for a ChatGPT markup change.
 
+Release tags are packaged automatically. CI runs the zero-dependency smoke suite and checks that the published ZIP contains only the extension runtime files.
+
 ## Support the project
 
-If GPT Delagger makes a long conversation usable again, please **star the repository**. Stars help other people discover it. Bug reports, detector fixtures, and small focused pull requests are equally valuable.
+If GPT Delagger makes a long conversation usable again, please [**star the repository**](https://github.com/throwingogo-hub/chatgpt-delagger). Stars help other people find it. Bug reports, detector fixtures, and small focused pull requests are equally valuable.
 
 ## License
 

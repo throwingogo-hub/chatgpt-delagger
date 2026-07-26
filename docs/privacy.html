@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GPT Delagger privacy policy: local-only page processing, no analytics, no network requests, and no sale or sharing of user data.">
+  <meta name="theme-color" content="#0d0f12">
+  <title>Privacy policy — GPT Delagger</title>
+  <link rel="icon" href="images/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .policy { width:min(820px,calc(100% - 40px)); margin:0 auto; padding:90px 0 130px; }
+    .policy h1 { font-size:clamp(54px,8vw,88px); }
+    .policy .effective { margin:24px 0 56px; color:var(--muted); font:700 11px/1 var(--mono); }
+    .policy h2 { margin:48px 0 14px; font:800 30px/1 var(--display); text-transform:uppercase; }
+    .policy p, .policy li { color:#c2c7ce; }
+    .policy li + li { margin-top:8px; }
+    .policy a { color:var(--signal); }
+    .policy .summary { padding:24px; border:1px solid #604516; background:var(--panel); font-size:18px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/icon128.png" alt="" width="38" height="38"><span>gpt delagger<span class="signal">.</span></span></a>
+    <nav aria-label="Privacy navigation"><a href="index.html">Home</a><a href="https://github.com/throwingogo-hub/chatgpt-delagger">Source ↗</a></nav>
+  </header>
+  <main class="policy">
+    <p class="eyebrow"><span></span> Privacy policy</p>
+    <h1>Local by design.</h1>
+    <p class="effective">Effective 26 July 2026 · GPT Delagger v1.6.1</p>
+    <p class="summary"><strong>Short version:</strong> GPT Delagger processes ChatGPT page structure locally so it can hide selected interface elements. It does not record, retain, transmit, sell, or share conversation content or browsing activity.</p>
+
+    <h2>What the extension accesses</h2>
+    <p>GPT Delagger runs only on <code>chatgpt.com</code> and the legacy <code>chat.openai.com</code> hostname. On those pages, it examines the page’s document structure and visible interface markers to identify old conversation turns, tool-call embeds, and elements selected through Zap mode. This processing occurs entirely in your browser.</p>
+
+    <h2>What the extension stores</h2>
+    <p>The extension uses Chrome’s <code>storage</code> permission to save and sync:</p>
+    <ul>
+      <li>whether each optimization is enabled;</li>
+      <li>the number of recent turns you choose to keep visible; and</li>
+      <li>custom CSS selectors you create with Zap mode.</li>
+    </ul>
+    <p>It does not store prompts, responses, account information, page URLs, or conversation content. Custom selectors are user-authored settings and can be removed from the extension popup.</p>
+
+    <h2>Collection, transmission, and sharing</h2>
+    <p>GPT Delagger has no analytics, advertising, tracking, telemetry, external API calls, or remote code. The extension does not send data to the developer or to third parties. No user data is sold or shared. No human can read data through the extension because the developer receives none.</p>
+
+    <h2>Permissions</h2>
+    <p><code>storage</code> is the only Chrome API permission requested. Site access is restricted to ChatGPT because the extension’s single purpose is to reduce browser rendering work in long ChatGPT conversations. It does not run on unrelated websites.</p>
+
+    <h2>Removing stored settings</h2>
+    <p>Delete custom rules in the popup, reset individual controls, or uninstall the extension to remove its local settings. Chrome may sync settings through your browser profile according to your Chrome Sync configuration.</p>
+
+    <h2>Changes and contact</h2>
+    <p>Material changes to this policy will be published here and recorded in the project repository. For privacy questions, open a public issue that contains no personal information. For a security issue involving sensitive data, use <a href="https://github.com/throwingogo-hub/chatgpt-delagger/security/advisories/new">GitHub private vulnerability reporting</a>.</p>
+
+    <h2>Limited use</h2>
+    <p>GPT Delagger’s use of information is limited to providing its disclosed, user-facing single purpose. It does not use or transfer information for advertising, creditworthiness, lending, or any unrelated purpose.</p>
+  </main>
+</body>
+</html>

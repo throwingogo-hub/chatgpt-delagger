@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "GPT Delagger",
-  "version": "1.6.0",
-  "description": "Speed up long ChatGPT chats by trimming old messages, reducing rendering work, and hiding heavy tool embeds.",
-  "homepage_url": "https://github.com/throwingogo-hub/chatgpt-delagger",
+  "version": "1.6.1",
+  "description": "Reduce rendering work in long ChatGPT chats by hiding old messages and heavy tool embeds, all locally and reversibly.",
+  "homepage_url": "https://throwingogo-hub.github.io/chatgpt-delagger/",
   "minimum_chrome_version": "111",
   "permissions": ["storage"],
   "content_scripts": [
